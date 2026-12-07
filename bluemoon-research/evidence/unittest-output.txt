@@ -1,0 +1,10 @@
+test_chrome_boundaries (test_tools.ExposureTests) ... ok
+test_windows_boundaries (test_tools.ExposureTests) ... ok
+test_benign_host_is_quiet (test_tools.HuntTests) ... ok
+test_malicious_host_hits_every_rule_and_chain (test_tools.HuntTests) ... ok
+test_classify (test_tools.V8RegressionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.006s
+
+OK
