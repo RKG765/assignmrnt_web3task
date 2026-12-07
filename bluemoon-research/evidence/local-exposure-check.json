@@ -1,0 +1,12 @@
+{
+  "chrome_version": "158.0.8127.107",
+  "windows_version": "10.0.26200.9974",
+  "chrome": {
+    "CVE-2026-85046": "patched",
+    "CVE-2026-87491": "patched"
+  },
+  "windows": {
+    "CVE-2026-85880": "not-listed-by-MSRC",
+    "required": null
+  }
+}
