@@ -4,6 +4,7 @@ Take-home assignment for a Senior Security Researcher / Browser Exploitation Eng
 
 | Path | What it is |
 |---|---|
+| BlueMoon_Cybersecurity_Hiring_Challenge_Candidate.pdf | The assignment brief |
 | [bluemoon-research/](bluemoon-research/README.md) | The submission: report, reproduction notes, detection plan, tools, tests, evidence |
 | BlueMoon_Assignment_Overview.docx | What the assignment asks and how it was approached |
 | BlueMoon_Learning_Guide.docx | Background topics, readable in 2 to 3 hours |

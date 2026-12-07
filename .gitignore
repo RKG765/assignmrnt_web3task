@@ -1,6 +1,4 @@
 # Official d8 binaries (624 MB); tools/v8_regression.py downloads them again
 lab/
-# The company's assignment brief stays out of the public repo
-BlueMoon_Cybersecurity_Hiring_Challenge_Candidate.pdf
 __pycache__/
 ~$*.docx
