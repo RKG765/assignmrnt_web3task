@@ -1,0 +1,66 @@
+{
+  "v8_fix_commit": "e0562d87ad9c17042b581582c99237d798572e67",
+  "sha256": {
+    "mjsunit.js": "ca814db437324f483bae98a82e5b4bef2f9ac11c05267dd4c4bc611f35dd52e5",
+    "regress-crbug-542403045.js": "0e518b948a62541b34554f74df54b2bedc46d15f269eb982b8fbf21c69ab4609",
+    "v8-dbg-15.3.47.zip": "3e721172254e8b07b114b413cbafcd9f5955482864faacf0a62105987127149c",
+    "v8-dbg-15.3.48.zip": "6a571d3a2dfeb64053ef5d9ec50d9cc7863571fad39c1b0abc91ccd4bfae57ad"
+  },
+  "runs": [
+    {
+      "version": "15.3.47",
+      "flavor": "dbg",
+      "mode": "maglev",
+      "flags": [
+        "--maglev"
+      ],
+      "exit": 1,
+      "result": "INVARIANT-BROKEN",
+      "output_head": [
+        "tests\\mjsunit.js:418: Failure: expected <false> found <true>",
+        ""
+      ]
+    },
+    {
+      "version": "15.3.47",
+      "flavor": "dbg",
+      "mode": "jit-off",
+      "flags": [
+        "--no-maglev",
+        "--no-turbofan"
+      ],
+      "exit": 1,
+      "result": "INVARIANT-HELD",
+      "output_head": [
+        "tests\\mjsunit.js:418: Failure (test does not make sense with --no-turbofan): expected <false> found <true>",
+        ""
+      ]
+    },
+    {
+      "version": "15.3.48",
+      "flavor": "dbg",
+      "mode": "maglev",
+      "flags": [
+        "--maglev"
+      ],
+      "exit": 0,
+      "result": "PASS",
+      "output_head": []
+    },
+    {
+      "version": "15.3.48",
+      "flavor": "dbg",
+      "mode": "jit-off",
+      "flags": [
+        "--no-maglev",
+        "--no-turbofan"
+      ],
+      "exit": 1,
+      "result": "INVARIANT-HELD",
+      "output_head": [
+        "tests\\mjsunit.js:418: Failure (test does not make sense with --no-turbofan): expected <false> found <true>",
+        ""
+      ]
+    }
+  ]
+}
