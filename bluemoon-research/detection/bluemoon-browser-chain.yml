@@ -1,0 +1,78 @@
+title: Browser Spawns Shell Or Download Utility (BlueMoon post-exploitation)
+id: 7d2f2b9e-5c1a-4c1e-9d6a-1b2e3f4a5b61
+status: experimental
+description: >
+  BlueMoon's final stage makes chrome.exe run "cmd.exe /c curl -o %TEMP%\msgbox.exe ... && msgbox.exe".
+  Detects a Chromium browser starting a shell or LOLBin, excluding native-messaging hosts.
+references:
+  - https://www.proofpoint.com/us/blog/threat-insight/once-bluemoon-multiple-state-aligned-threat-actors-rapidly-adopt-novel-exploit
+  - https://www.volexity.com/blog/2026/09/09/mind-the-patch-gap-multiple-chinese-threat-actors-chain-0-day-exploits-in-chrome-windows/
+tags:
+  - attack.execution
+  - attack.t1203
+  - attack.t1059.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  parent:
+    ParentImage|endswith: ['\chrome.exe', '\msedge.exe', '\brave.exe']
+  child:
+    Image|endswith: ['\cmd.exe', '\powershell.exe', '\pwsh.exe', '\curl.exe', '\mshta.exe',
+                     '\wscript.exe', '\cscript.exe', '\rundll32.exe', '\msiexec.exe', '\certutil.exe']
+  native_messaging:
+    CommandLine|contains: 'chrome-extension://'
+  condition: parent and child and not native_messaging
+falsepositives:
+  - Files opened from the downloads bar that launch scripts
+  - Developer tooling that shells out from the browser
+level: high
+---
+title: Curl Downloads Executable To Temp
+id: 7d2f2b9e-5c1a-4c1e-9d6a-1b2e3f4a5b62
+status: experimental
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  sel:
+    Image|endswith: '\curl.exe'
+    CommandLine|contains|all: ['-o', '.exe']
+  temp:
+    CommandLine|contains: ['%TEMP%', '\AppData\Local\Temp\']
+  condition: sel and temp
+falsepositives:
+  - Installer and admin scripts
+level: high
+---
+title: Chrome Secure Preferences Written By Non-Browser Process
+id: 7d2f2b9e-5c1a-4c1e-9d6a-1b2e3f4a5b63
+status: experimental
+description: Extension sideloading (LONGTALE/GemStone fake Gemini extension) tampers with Secure Preferences.
+logsource:
+  category: file_event
+  product: windows
+detection:
+  sel:
+    TargetFilename|endswith: '\Secure Preferences'
+  browser:
+    Image|endswith: ['\chrome.exe', '\msedge.exe', '\brave.exe']
+  condition: sel and not browser
+falsepositives:
+  - Enterprise browser management and backup tools
+level: medium
+---
+title: BlueMoon Published Scheduled Task Names
+id: 7d2f2b9e-5c1a-4c1e-9d6a-1b2e3f4a5b64
+status: experimental
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  sel:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains: ['Windows Scheduled System', 'EdgeCore_AutoUpdate', 'GeForceService', 'Avpcheckup']
+  condition: sel
+falsepositives:
+  - Unlikely; compare names exactly
+level: high
