@@ -1,6 +1,6 @@
 # BlueMoon Chrome-to-Windows exploit chain: defensive research
 
-Take-home assignment: Senior Security Researcher / Browser Exploitation Engineer.
+Web3Task technical evaluation task, Cyber Security Intern role (Round 2).
 
 ## Scope and safety boundaries
 
